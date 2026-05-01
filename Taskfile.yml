@@ -1,0 +1,51 @@
+version: "3"
+
+vars:
+  APP_NAME: mh
+  MAIN_PKG: ./cmd/mh
+  BIN_DIR: ./bin
+  VERSION:
+    sh: git rev-parse --short HEAD
+  OUTPUT: "{{.BIN_DIR}}/{{.APP_NAME}}"
+  LDFLAGS: "-s -w -X mh/internal/app.BinaryName={{.APP_NAME}} -X
+    mh/internal/app.Version={{.VERSION}}"
+
+tasks:
+  tidy:
+    desc: Sync module dependencies
+    cmds:
+      - go mod tidy
+
+  fmt:
+    desc: Format Go files
+    cmds:
+      - gofmt -w ./cmd ./internal
+
+  test:
+    desc: Run unit tests
+    cmds:
+      - go test ./...
+
+  lint:
+    desc: Run static analysis
+    cmds:
+      - golangci-lint run ./...
+
+  build:
+    desc: Build the CLI binary with version metadata
+    cmds:
+      - mkdir -p {{.BIN_DIR}}
+      - go build -trimpath -ldflags "{{.LDFLAGS}}" -o "{{.OUTPUT}}"
+        "{{.MAIN_PKG}}"
+
+  run:
+    desc: Build and run the binary
+    deps:
+      - build
+    cmds:
+      - "{{.OUTPUT}} --help"
+
+  clean:
+    desc: Remove generated binaries
+    cmds:
+      - rm -rf {{.BIN_DIR}}

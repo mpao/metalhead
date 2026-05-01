@@ -1,0 +1,112 @@
+version: "2"
+run:
+  go: "1.23"
+linters:
+  default: none
+  enable:
+    - errcheck # default linter
+    - govet # default linter
+    - ineffassign # default linter
+    - staticcheck # default linter
+    - unused # default linter
+    - bodyclose # checks whether HTTP response body is closed successfully
+    - copyloopvar # checks for pointers to enclosing loop
+    - dupl # Detects duplicate fragments of code.
+    - forbidigo # forbids identifiers
+    - funlen # tool for detection of long functions
+    - gocheckcompilerdirectives # validates go compiler directive comments (//go:)
+    - goconst # Finds repeated strings that could be replaced by a constant.
+    - gocritic # provides diagnostics that check for bugs, performance and style issues
+    - gocyclo # computes and checks the cyclomatic complexity of functions
+    - godox # detects fix_me, to_do and other comment keywords
+    - gosec # inspects source code for security problems
+    - govet # examines Go source code and reports suspicious constructs
+    - lll # reports long lines
+    - nilnil # Checks that there is no simultaneous return of nil error and an invalid value.
+    - noctx # finds sending http request without context.Context
+    - nolintlint # reports ill-formed or insufficient nolint directives
+    - predeclared # finds code that shadows one of Go's predeclared identifiers
+    - reassign # checks that package variables are not reassigned
+    - revive # fast, configurable, extensible, flexible linter for Go, drop-in replacement of golint
+    - sqlclosecheck # checks that sql.Rows and sql.Stmt are closed
+    - unconvert # removes unnecessary type conversions
+    - unparam # reports unused function parameters
+    - usestdlibvars # detects the possibility to use variables/constants from the Go standard library
+    - unused # reports unused constants, variables, functions and types.
+    - wastedassign # finds wasted assignment statements
+    - whitespace # detects leading and trailing whitespace
+  settings:
+    errcheck:
+      check-type-assertions: true
+    forbidigo:
+      forbid:
+        - pattern: ^print.*$
+    funlen:
+      statements: 20
+    gocyclo:
+      min-complexity: 5
+    govet:
+      enable-all: true
+    lll:
+      line-length: 100
+    nolintlint:
+      require-explanation: true
+    revive:
+      rules:
+        - name: exported
+          arguments:
+            - disableStutteringCheck
+        - name: argument-limit
+          arguments:
+            - 2
+    staticcheck:
+      checks:
+        - all
+        - -ST1000
+        - -SA1029
+        - -ST1003
+    gosec:
+      excludes:
+        - G705 # XSS via taint analysis
+        - G706 # Log injection via taint analysis
+  exclusions:
+    generated: lax
+    presets:
+      - common-false-positives
+      - legacy
+      - std-error-handling
+    rules:
+      - linters:
+          - dupl
+          - errcheck
+          - funlen
+          - godot
+          - godox
+          - gosec
+          - govet
+          - lll
+          - nilnil
+          - usestdlibvars
+          - whitespace
+        path: _test\.go
+    paths:
+      - third_party$
+      - builtin$
+      - examples$
+formatters:
+  enable:
+    - gci
+  settings:
+    gci:
+      sections:
+        - standard
+        - default
+        - prefix(github.com)
+        - prefix(gopkg.in)
+      custom-order: true
+  exclusions:
+    generated: lax
+    paths:
+      - third_party$
+      - builtin$
+      - examples$
