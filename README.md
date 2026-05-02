@@ -1,6 +1,12 @@
-# metalhead
+# Metalhead 🤘
 
-CLI tool to track favorite metal bands and upcoming release checks.
+Metalhead is a Go CLI application for tracking your favorite metal bands and
+monitoring their releases over time.
+
+The app uses [Metal Archives (Encyclopaedia Metallum)](https://www.metal-archives.com/)
+as its primary data source, including band discovery via search and retrieval
+of structured band information such as country of origin, status, lineup, and
+discography.
 
 ## Build Instructions
 
